@@ -1,10 +1,18 @@
-# Skills
+<p align="center"><img src=".github/readme/icon.png" width="72" height="72" alt="An open field book under a rising sun" /></p>
 
-One experimental [Agent Skill](https://agentskills.io/specification) for agents working with neural network weights.
+<h1 align="center">Skills</h1>
+
+<p align="center">An experimental Agent Skill for studying neural networks through direct weight edits.</p>
+
+<p align="center">
+  <a href="skills/weight-space-programming/SKILL.md"><strong>Read the skill</strong></a> ·
+  <a href="skills/weight-space-programming/references/experiment.md">Experiment record</a> ·
+  <a href="https://agentskills.io/specification">Skill format</a>
+</p>
+
+<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A field notebook with a fern study beside a mountain lake" /></p>
 
 ## Weight-space programming
-
-[Read the skill](skills/weight-space-programming/SKILL.md) · [Experiment record](skills/weight-space-programming/references/experiment.md)
 
 Use forward passes to identify a candidate change, edit a copy of the weights,
 then measure the intended effect and collateral changes. The first exercise
