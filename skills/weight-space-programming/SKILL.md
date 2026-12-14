@@ -1,50 +1,36 @@
 ---
 name: weight-space-programming
-description: Plan or evaluate direct edits to neural network weights using forward passes, matched controls and reversible interventions. Use for inspecting activations, testing pruning hypotheses or editing a projection without training.
+description: Investigate how model weights shape behavior and design, test or evaluate direct changes to those weights. Use for open-ended model editing, diagnosis and compression without retraining.
 ---
 
 # Weight-space programming
 
-Work on one falsifiable hypothesis at a time. If the request is for a plan,
-stop after writing the protocol. Use [the experiment record](references/experiment.md).
+Start from the behavior or resource constraint the user cares about.
+Decide which parts of the model to investigate, which weights to change
+and how to change them. Base those choices on the model and the evidence
+you gather. The [research index](references/interventions.md) offers ideas
+if useful. You can combine them or develop your own approach.
 
-## Define the intervention
+## What would count as success?
 
-1. Identify the model revision, tensor path, orientation, dtype and preprocessing.
-   Confirm that the checkpoint may be modified. Preserve an immutable original.
-2. Choose a target metric, a minimum gain and a maximum tolerated regression
-   before inspecting results. Separate calibration, held-out targets and controls.
-3. Run baseline inference in evaluation mode with fixed inputs and seeds.
-   Record repeatability. Stop if noise exceeds the proposed effect.
-4. Use activations to nominate a feature or projection. A quiet neuron on one
-   sample is weak evidence. Test the hypothesis with a temporary ablation and
-   compare against a random ablation of matching size.
+Describe the desired change, what should remain intact and what would
+rule out an otherwise promising result. Establish how the original model
+performs. If the user asks only for a plan, stop with a proposed experiment.
 
-## Make one reversible edit
+## Where could the change come from?
 
-Edit a copy without gradients or optimizer steps. Record indices, old values
-and the delta. Check tied weights, quantization and tensor layout first.
-Stop if you cannot recover the original or isolate the affected parameters.
+Inspect how this model produces the relevant behavior. Form a hypothesis
+that connects a possible intervention to an observable effect. Explain why
+you chose that location and method, what else they could affect and what
+observation would make you reconsider. If the evidence is weak, choose a
+probe that helps distinguish plausible explanations.
 
-For a column input x and output W x, a nonzero probe x can be shifted by d
-using the rank-one update ΔW = d xᵀ / (xᵀ x). The predicted change on another
-input z is d (xᵀ z) / (xᵀ x). This is a local linear result. Measure downstream
-effects separately. Reject a near-zero denominator.
+## What did the intervention achieve?
 
-## First exercise
+Work on a recoverable copy within the authorized scope. Choose comparisons
+that test your explanation. Use the [experiment record](references/experiment.md)
+as needed. Let unexpected results guide the next experiment.
 
-Start with W equal to the 2×2 identity, x = (1, 0) and d = (0, 0.25).
-Predict the output changes on x, the orthogonal control (0, 1) and the
-overlapping probe (1, 1). Compute all three before and after the edit.
-The overlapping probe exposes an unintended effect even when the orthogonal
-control passes. Restore W and compare all outputs to baseline.
-
-## Decide
-
-Evaluate once on untouched inputs. Report target gain, worst control regression,
-a failure example and rollback verification. Reject non-finite results, failed
-controls or an unreliable restore. Report inconclusive results when evidence
-is insufficient. For pruning, measure memory and latency on the target runtime
-independently of sparsity. Never infer speedup from zero counts alone.
-
-For a pruning baseline see [Wanda](https://arxiv.org/abs/2306.11695).
+Report the evidence for the proposed mechanism separately from the effect
+on the user's goal. Include meaningful regressions, uncertainty and how to
+restore the original. Recommend keeping, revising or discarding the change.

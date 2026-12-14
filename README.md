@@ -14,16 +14,17 @@
 
 ## Weight-space programming
 
-Use forward passes to identify a candidate change, edit a copy of the weights,
-then measure the intended effect and collateral changes. The first exercise
-uses a two-input linear layer. It requires no checkpoint, GPU or network.
+Give the agent a behavioral goal or resource constraint. It investigates the
+model, chooses which weights to change and designs a test for the result.
+Optional synthetic examples run locally without a checkpoint or GPU.
 
 Copy the entire `skills/weight-space-programming` directory into your agent's
 skills directory. Alternatively, open the skill file directly and ask your agent
 to follow it. For example,
 
-> Plan the two-input projection experiment. Predict what happens on the
-> orthogonal control and the overlapping probe. Stop before running it.
+> Investigate why this model repeats itself on long inputs. Choose a
+> reversible weight edit and explain how you would test whether it reduces
+> repetition while preserving useful detail. Stop at the plan.
 
-This is an untested research workflow. No model weights, training code or
-benchmark results are included. Keep experiment records and checkpoints local.
+The effect of using this skill has not been evaluated. Keep experiment
+records and checkpoints local.
