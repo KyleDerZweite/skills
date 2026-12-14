@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/readme/icon.png" width="72" height="72" alt="An open field book under a rising sun" /></p>
+<p align="center"><img src=".github/readme/emblem.png" width="108" height="108" alt="A blue and ivory moth with golden eyespots" /></p>
 
 <h1 align="center">Skills</h1>
 
@@ -10,7 +10,7 @@
   <a href="https://agentskills.io/specification">Skill format</a>
 </p>
 
-<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A field notebook with a fern study beside a mountain lake" /></p>
+<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A moth with one illustrated wing and one mapped as a network of veins" /></p>
 
 ## Weight-space programming
 
