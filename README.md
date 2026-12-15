@@ -1,18 +1,12 @@
-<p align="center"><img src=".github/readme/emblem.png" width="108" height="108" alt="A blue and ivory moth with golden eyespots" /></p>
+# Skills
 
-<h1 align="center">Skills</h1>
-
-<p align="center">An experimental Agent Skill for studying neural networks through direct weight edits.</p>
-
-<p align="center">
-  <a href="skills/weight-space-programming/SKILL.md"><strong>Read the skill</strong></a> ·
-  <a href="skills/weight-space-programming/references/experiment.md">Experiment record</a> ·
-  <a href="https://agentskills.io/specification">Skill format</a>
-</p>
-
-<p align="center"><img src=".github/readme/hero.webp" width="100%" alt="A moth with one illustrated wing and one mapped as a network of veins" /></p>
+This is my junk drawer for [Agent Skills](https://agentskills.io/specification).
+I throw experiments in here in case someone else wants to play with them.
 
 ## Weight-space programming
+
+- [SKILL.md](skills/weight-space-programming/SKILL.md)
+- [Experiment record template](skills/weight-space-programming/references/experiment.md)
 
 Give the agent a behavioral goal or resource constraint. It investigates the
 model, chooses which weights to change and designs a test for the result.
